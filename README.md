@@ -21,7 +21,7 @@ published through the [ArchPackages pacman repository](https://archpackages.gith
 
 ## Changes in this fork
 
-- Updated from 27.3.0.2 to the current vendor build, 29.4.0.7.
+- Updated from 27.3.0.2 to the current vendor build, 29.7.0.15.
 - Rebuilt `depends` from the actual ELF `NEEDED` entries instead of inherited
   AUR dependencies. Viber now bundles Qt 6, ICU, OpenSSL, curl and FFmpeg, so
   `qt6-multimedia`, `libxml2-legacy` and `libxslt` are no longer required;
@@ -41,20 +41,23 @@ published through the [ArchPackages pacman repository](https://archpackages.gith
 
 ## Supply-chain verification
 
-The 29.4.0.7 update was checked before packaging:
+The 29.7.0.15 update was checked before packaging:
 
-- The complete AUR git history (2015–2026, 35 commits) was reviewed. It has no
-  patches, no `.install` file and no build hooks. Every source URL in the
-  history points at `download.cdn.viber.com` or `www.viber.com`; the only
-  non-PKGBUILD executable file is the five-line `viber.sh.in` launcher.
+- The AUR git history was reviewed for this update. The recipe has no patches,
+  no `.install` file and no build hooks. Its source URLs point at
+  `download.cdn.viber.com` and `www.viber.com`; the only non-PKGBUILD
+  executable file is the five-line `viber.sh.in` launcher.
 - The official Linux download page <https://www.viber.com/en/download/>
   links directly to
   <https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb>. The deb was
   downloaded from that URL over verified HTTPS, not from a mirror.
-- The deb's `control` metadata reports `Version: 29.4.0.7`, `Architecture:
-  amd64`, `Maintainer: Viber Media S.à r.l. <support@viber.com>`, and its
-  embedded AppStream metadata reports the same version and a 2026-11-05 build
-  date.
+- The deb's `control` metadata reports `Version: 29.7.0.15`, `Architecture:
+  amd64`, `Maintainer: Viber Media S.à r.l. <support@viber.com>`, and a
+  2026-12-01 build date (`Last-Modified` on the CDN). Its SHA-256 hash matches
+  the current AUR package.
+- The ELF `NEEDED` set for system libraries is unchanged from 29.4.0.7, so the
+  dependency list is unchanged. Viber still bundles Qt 6.11.3, ICU, OpenSSL,
+  curl and FFmpeg.
 - Viber does not publish a detached checksum or signature for this deb. The
   artifact was therefore verified through the official HTTPS download path,
   its internal metadata, its file list, and inspection of its Debian
@@ -64,8 +67,9 @@ The 29.4.0.7 update was checked before packaging:
 - The archive contains no setuid/setgid files and no symlinks. The only
   executable content is the expected Viber binary, its bundled libraries,
   plugins and helper executables.
-- The Viber Terms of Service PDF is fetched from `www.viber.com`; its BLAKE2b
-  checksum matches the AUR value.
+- The Viber Terms of Service PDF is vendored in this repository because the
+  vendor URL now returns an empty response to non-browser clients. Its BLAKE2b
+  checksum is pinned in the PKGBUILD so the build does not depend on that URL.
 
 The package is a proprietary, prebuilt x86_64 binary. Its source code cannot be
 audited; only the packaging and the vendor-provided artifact metadata can be
@@ -82,7 +86,7 @@ application commercially.
 
 ```bash
 makepkg -f
-sudo pacman -U viber-29.4.0.7-1-x86_64.pkg.tar.zst
+sudo pacman -U viber-29.7.0.15-1-x86_64.pkg.tar.zst
 ```
 
 The package installs to `/opt/viber` and provides `/usr/bin/viber`. It is

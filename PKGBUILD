@@ -79,7 +79,7 @@ umask 022
 source=(
   "viber-$pkgver.deb::https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb"
   'viber.sh.in'
-  'https://www.viber.com/app/uploads/Viber-Terms-of-Service-EN-March-2026.pdf'
+  'Viber-Terms-of-Service-EN-March-2026.pdf'
 )
 b2sums=('d993a8be8165867f67cbb9f73004d674adffa23d35203080a998b90596776b9d67a7459d33017baae85970668c5b100abaa8da53b6cc47513d769f19c2502d7f'
         '4573489bb58102dab38ead69feb8ee2ab8d51f1d4a423a4b44f638877c0fc594f77e8384e4a85426375757e0f34135db6621df230fb0bdbb4bc5c365670b3788'
