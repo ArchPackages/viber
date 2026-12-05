@@ -2,7 +2,7 @@
 
 Repackaging of the official **Viber for Linux** Debian package for Arch Linux.
 
-Current version: **29.4.0.7** (vendor build dated 2026-11-05).
+Current version: **29.7.0.15** (vendor build dated 2026-12-01).
 
 ## Fork provenance
 
